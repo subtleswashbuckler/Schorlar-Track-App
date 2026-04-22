@@ -8,8 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const profileScholarIdDisplay = document.getElementById('profileScholarIdDisplay');
     const displayName = document.getElementById('displayName');
     const displayEmail = document.getElementById('displayEmail');
-    const displayPhone = document.getElementById('displayPhone');
-    const displayDob = document.getElementById('displayDob');
     const displayUniversity = document.getElementById('displayUniversity');
     const displayMajor = document.getElementById('displayMajor');
     const displayGpa = document.getElementById('displayGpa');
@@ -22,22 +20,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const profileModal = document.getElementById('profileModal');
     const closeProfileModal = document.getElementById('closeProfileModal');
     const profileForm = document.getElementById('profileForm');
-    const profileModalTitle = document.getElementById('profileModalTitle');
-    const personalFields = document.getElementById('personalFields');
-    const academicFields = document.getElementById('academicFields');
     const editPersonalBtn = document.getElementById('editPersonalBtn');
-    const editAcademicBtn = document.getElementById('editAcademicBtn');
 
     // Modal Inputs
     const editName = document.getElementById('editName');
-    const editPhone = document.getElementById('editPhone');
-    const editDob = document.getElementById('editDob');
-    const editUniversity = document.getElementById('editUniversity');
-    const editMajor = document.getElementById('editMajor');
-    const editGpa = document.getElementById('editGpa');
-    const editGraduation = document.getElementById('editGraduation');
-
-    let currentEditingSection = 'personal';
 
     // Fill the page with the scholar's gist (Initialize Page Data)
     const initProfile = () => {
@@ -45,8 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
         profileScholarIdDisplay.textContent = `Scholar ID: ${user.scholarId || 'PENDING'} • ${user.cohort || 'General'} Cohort`;
         displayName.textContent = user.name;
         displayEmail.textContent = user.email;
-        displayPhone.textContent = user.phone || 'Not provided';
-        displayDob.textContent = user.dob || 'Not provided';
         displayUniversity.textContent = user.university || 'Not provided';
         displayMajor.textContent = user.major || 'Not provided';
         displayGpa.textContent = user.gpa ? `${user.gpa} / 5.0` : 'Not provided';
@@ -66,30 +50,12 @@ document.addEventListener('DOMContentLoaded', () => {
     initProfile();
 
     // Handling the pop up for editing... no carry last! (Modal Handlers)
-    const openModal = (section) => {
-        currentEditingSection = section;
+    const openModal = () => {
         profileModal.classList.add('active');
-        
-        if (section === 'personal') {
-            profileModalTitle.textContent = 'Edit Personal Information';
-            personalFields.style.display = 'block';
-            academicFields.style.display = 'none';
-            editName.value = user.name;
-            editPhone.value = user.phone || '';
-            editDob.value = user.dob || '';
-        } else {
-            profileModalTitle.textContent = 'Edit Academic Details';
-            personalFields.style.display = 'none';
-            academicFields.style.display = 'block';
-            editUniversity.value = user.university || '';
-            editMajor.value = user.major || '';
-            editGpa.value = user.gpa || '';
-            editGraduation.value = user.graduation || '';
-        }
+        editName.value = user.name;
     };
 
-    if (editPersonalBtn) editPersonalBtn.addEventListener('click', () => openModal('personal'));
-    if (editAcademicBtn) editAcademicBtn.addEventListener('click', () => openModal('academic'));
+    if (editPersonalBtn) editPersonalBtn.addEventListener('click', openModal);
 
     if (closeProfileModal) {
         closeProfileModal.addEventListener('click', () => {
@@ -101,17 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
     profileForm.addEventListener('submit', (e) => {
         e.preventDefault();
         
-        // Update user object properties
-        if (currentEditingSection === 'personal') {
-            user.name = editName.value;
-            user.phone = editPhone.value;
-            user.dob = editDob.value;
-        } else {
-            user.university = editUniversity.value;
-            user.major = editMajor.value;
-            if (editGpa) user.gpa = parseFloat(editGpa.value) || null;
-            if (editGraduation) user.graduation = editGraduation.value;
-        }
+        user.name = editName.value;
 
         saveUserData(user);
         initProfile();

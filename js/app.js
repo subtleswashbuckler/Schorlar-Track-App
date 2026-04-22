@@ -72,7 +72,7 @@ const ScholarTrack = {
 
     logout: function() {
         localStorage.removeItem('scholarTrackUser');
-        window.location.href = 'index.htm';
+        window.location.href = 'index.html';
     },
 
     checkAuth: function() {
@@ -125,12 +125,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const isPublicPage = !path.includes('dashboard.html') && !path.includes('tasks.html') && !path.includes('announcements.html') && !path.includes('profile.html') && !path.includes('admin.html');
     
     if (navLinks && ScholarTrack.currentUser && isPublicPage && !path.includes('login.html') && !path.includes('Register.html')) {
-        const homeLink = Array.from(navLinks.querySelectorAll('a')).find(a => a.textContent === 'Home')?.getAttribute('href') || 'index.htm';
+        const homeLink = Array.from(navLinks.querySelectorAll('a')).find(a => a.textContent === 'Home')?.getAttribute('href') || 'index.html';
         const aboutLink = Array.from(navLinks.querySelectorAll('a')).find(a => a.textContent === 'About')?.getAttribute('href') || 'about.html';
         const contactLink = Array.from(navLinks.querySelectorAll('a')).find(a => a.textContent === 'Contact')?.getAttribute('href') || 'contact.html';
 
         navLinks.innerHTML = `
-            <a href="${homeLink}" class="nav-link ${path.includes('index.htm') ? 'active' : ''}" ${path.includes('index.htm') ? 'style="color: var(--primary);"' : ''}>Home</a>
+            <a href="${homeLink}" class="nav-link ${path.includes('index.html') ? 'active' : ''}" ${path.includes('index.html') ? 'style="color: var(--primary);"' : ''}>Home</a>
             <a href="${aboutLink}" class="nav-link ${path.includes('about.html') ? 'active' : ''}" ${path.includes('about.html') ? 'style="color: var(--primary);"' : ''}>About</a>
             <a href="${contactLink}" class="nav-link ${path.includes('contact.html') ? 'active' : ''}" ${path.includes('contact.html') ? 'style="color: var(--primary);"' : ''}>Contact</a>
             <a href="dashboard.html" class="btn-primary">Dashboard</a>
@@ -159,22 +159,61 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Mobile menu wahala... make we toggle am one time (Mobile Menu Toggle)
     const menuBtn = document.getElementById('menuBtn');
-    const navLinksMobile = document.getElementById('navLinks');
+    const mobileNav = document.getElementById('mobileNav');
     const sidebar = document.querySelector('.sidebar');
     
+    // Inject mobile links if we are in a dashboard area
+    if (mobileNav && ScholarTrack.currentUser && !isPublicPage) {
+        const isScholar = ScholarTrack.currentUser.role === 'scholar';
+        const profileUrl = isScholar ? 'profile.html' : 'admin-profile.html';
+        
+        let links = '';
+        if (isScholar) {
+            links = `
+                <a href="dashboard.html" class="${path.includes('dashboard.html') ? 'active' : ''}">Dashboard</a>
+                <a href="tasks.html" class="${path.includes('tasks.html') ? 'active' : ''}">Tasks</a>
+                <a href="announcements.html" class="${path.includes('announcements.html') ? 'active' : ''}">Announcements</a>
+                <a href="${profileUrl}" class="${path.includes('profile.html') ? 'active' : ''}">Profile</a>
+            `;
+        } else {
+            links = `
+                <a href="admin.html" class="${path.includes('admin.html') ? 'active' : ''}">Overview</a>
+                <a href="admin-scholars.html" class="${path.includes('admin-scholars.html') ? 'active' : ''}">Scholars</a>
+                <a href="admin-tasks.html" class="${path.includes('admin-tasks.html') ? 'active' : ''}">Tasks</a>
+                <a href="admin-announcements.html" class="${path.includes('admin-announcements.html') ? 'active' : ''}">Announcements</a>
+                <a href="${profileUrl}" class="${path.includes('admin-profile.html') ? 'active' : ''}">My Profile</a>
+            `;
+        }
+
+        mobileNav.innerHTML = `
+            ${links}
+            <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                <a href="#" id="mobileLogoutBtn" style="color: var(--danger);">Logout</a>
+            </div>
+        `;
+
+        const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
+        if (mobileLogoutBtn) {
+            mobileLogoutBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                ScholarTrack.logout();
+            });
+        }
+    }
+
     if (menuBtn) {
         menuBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            if (navLinksMobile) navLinksMobile.classList.toggle('active');
+            if (mobileNav) mobileNav.classList.toggle('active');
             if (sidebar) sidebar.classList.toggle('active');
         });
     }
 
     // If you click outside the box, makes the menu travel back home (Close mobile menu)
     document.addEventListener('click', (e) => {
-        if (navLinksMobile && navLinksMobile.classList.contains('active')) {
-            if (!navLinksMobile.contains(e.target) && !menuBtn.contains(e.target)) {
-                navLinksMobile.classList.remove('active');
+        if (mobileNav && mobileNav.classList.contains('active')) {
+            if (!mobileNav.contains(e.target) && !menuBtn.contains(e.target)) {
+                mobileNav.classList.remove('active');
             }
         }
         if (sidebar && sidebar.classList.contains('active')) {
@@ -185,9 +224,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Once you click a link, no need to keep the menu open (Close mobile nav)
-    if (navLinksMobile) {
-        navLinksMobile.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => navLinksMobile.classList.remove('active'));
+    if (mobileNav) {
+        mobileNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileNav.classList.remove('active'));
         });
     }
 });

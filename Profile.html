@@ -12,7 +12,7 @@
 <body>
     <nav class="navbar">
         <div class="container nav-content">
-            <a href="index.htm" class="logo">
+            <a href="index.html" class="logo">
                 <div class="logo-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
                 </div>
@@ -24,6 +24,9 @@
                     <a href="profile.html" id="userInitials" style="width: 32px; height: 32px; border-radius: 50%; background: #fef3c7; color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.75rem; text-decoration: none; cursor: pointer;">JD</a>
                 </div>
             </div>
+            <div id="mobileNav" class="mobile-nav">
+                <!-- Mobile links will be injected here by app.js -->
+            </div>
             <button class="menu-btn" id="menuBtn">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
             </button>
@@ -31,13 +34,13 @@
     </nav>
 
     <div class="dashboard-layout">
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebarNav">
             <a href="dashboard.html" class="sidebar-link">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
                 Dashboard
             </a>
             <a href="tasks.html" class="sidebar-link">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
                 Tasks
             </a>
             <a href="announcements.html" class="sidebar-link">
@@ -45,17 +48,13 @@
                 Announcements
             </a>
             <a href="profile.html" class="sidebar-link active">
-                <div id="sidebarProfileIcon" style="width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 50%; overflow: hidden;">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                 Profile
             </a>
-            <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border);">
-                <a href="#" id="logoutBtn" class="sidebar-link" style="color: var(--danger);">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-                    Logout
-                </a>
-            </div>
+            <a href="#" class="sidebar-link" id="logoutBtn" style="margin-top: auto; color: var(--danger);">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Logout
+            </a>
         </aside>
 
         <main class="main-content">
@@ -72,7 +71,7 @@
                         </label>
                     </div>
                     <h1 id="profileNameDisplay" style="font-size: 1.5rem; font-weight: 700; margin-top: 1.5rem;">Saviour Koki</h1>
-                    <p id="profileScholarIdDisplay" style="color: var(--text-muted);">Scholar ID: GEO-0301-001 • Geoscience Cohort</p>
+                    <p id="profileScholarIdDisplay" style="color: var(--text-muted);"></p>
                 </div>
 
                 <div style="display: flex; flex-direction: column; gap: 2rem;">
@@ -90,21 +89,12 @@
                                 <label style="display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Email Address</label>
                                 <p id="displayEmail" style="font-weight: 600; font-size: 1rem;">Saviourbarry46@gmail.com</p>
                             </div>
-                            <div>
-                                <label style="display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Phone Number</label>
-                                <p id="displayPhone" style="font-weight: 600; font-size: 1rem;">+234 07014082360</p>
-                            </div>
-                            <div>
-                                <label style="display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Date of Birth</label>
-                                <p id="displayDob" style="font-weight: 600; font-size: 1rem;">DECEMBER 10, 2003</p>
-                            </div>
                         </div>
                     </section>
 
                     <section class="card" style="border: 2px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); padding: 2rem; position: relative;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 2px solid var(--bg-main);">
-                            <h3 style="font-weight: 800; color: var(--primary); font-size: 1.25rem; letter-spacing: -0.025em;">Academic Details</h3>
-                            <button id="editAcademicBtn" style="color: var(--primary); font-size: 0.875rem; font-weight: 700; background: var(--bg-main); padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; border: 1px solid var(--border);">Update Academic</button>
+                            <h3 style="font-weight: 800; color: var(--primary); font-size: 1.25rem; letter-spacing: -0.025em;">Academic Overview</h3>
                         </div>
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem;">
                             <div>
@@ -120,8 +110,8 @@
                                 <p id="displayGpa" style="font-weight: 600; font-size: 1rem;">4.59 / 5.0</p>
                             </div>
                             <div>
-                                <label style="display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Expected Graduation</label>
-                                <p id="displayGraduation" style="font-weight: 600; font-size: 1rem;">June 2027</p>
+                                <label style="display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Graduation Year</label>
+                                <p id="displayGraduation" style="font-weight: 600; font-size: 1rem;">2027</p>
                             </div>
                         </div>
                     </section>
@@ -130,40 +120,20 @@
         </main>
     </div>
 
-    <!-- Section to arrange your face and details well (Profile Management) -->
+    <!-- Edit Profile Modal -->
     <div id="profileModal" class="modal-overlay">
-        <div class="modal-content" style="max-width: 500px;">
+        <div class="modal-content" style="max-width: 400px;">
             <div class="modal-header">
-                <h3 id="profileModalTitle" style="font-weight: 700; font-size: 1.25rem;">Edit Profile</h3>
+                <h3 style="font-weight: 700; font-size: 1.25rem;">Update Info</h3>
                 <button id="closeProfileModal" class="modal-close">&times;</button>
             </div>
             <form id="profileForm" class="modal-body">
-                <div id="personalFields">
-                    <div class="form-group">
-                        <label for="editName">Full Name</label>
-                        <input type="text" id="editName" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="editPhone">Phone Number</label>
-                        <input type="text" id="editPhone">
-                    </div>
-                    <div class="form-group">
-                        <label for="editDob">Date of Birth</label>
-                        <input type="date" id="editDob">
-                    </div>
-                </div>
-                <div id="academicFields" style="display: none;">
-                    <div class="form-group">
-                        <label for="editUniversity">University</label>
-                        <input type="text" id="editUniversity">
-                    </div>
-                    <div class="form-group">
-                        <label for="editMajor">Major</label>
-                        <input type="text" id="editMajor">
-                    </div>
+                <div class="form-group">
+                    <label for="editName">Full Name</label>
+                    <input type="text" id="editName" required>
                 </div>
                 <div style="margin-top: 2rem;">
-                    <button type="submit" class="btn-full">Save Changes</button>
+                    <button type="submit" class="btn-full" id="saveProfileBtn">Save Changes</button>
                 </div>
             </form>
         </div>
