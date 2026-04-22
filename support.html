@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Support | ScholarTrack</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body style="display: flex; flex-direction: column; min-height: 100vh;">
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.htm" class="logo">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                ScholarTrack
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.htm" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="login.html" class="nav-link">Login</a>
+                <a href="Register.html" class="btn-primary">Register</a>
+            </div>
+            <button class="menu-btn" id="menuBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <main class="container" style="padding: 4rem 1rem; flex: 1;">
+        <div style="max-width: 600px; margin: 0 auto; background: white; padding: 3rem; border-radius: 20px; border: 1px solid var(--border);">
+            <h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; text-align: center;">Contact Support</h1>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 2.5rem;">Need help with your account or the platform? We're here for you.</p>
+            
+            <form id="supportForm" onsubmit="event.preventDefault(); alert('Your message has been sent to support! We will get back to you shortly.'); this.reset();">
+                <div class="form-group">
+                    <label for="support-name">Your Name</label>
+                    <input type="text" id="support-name" placeholder="Divine Yusuf" required>
+                </div>
+                <div class="form-group">
+                    <label for="support-email">Email Address</label>
+                    <input type="email" id="support-email" placeholder="support@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="support-subject">Issue Subject</label>
+                    <select id="support-subject" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 8px; outline: none;" required>
+                        <option value="">Select a topic...</option>
+                        <option value="account">Account Access</option>
+                        <option value="tasks">Scholarship Tasks</option>
+                        <option value="announcements">Announcements</option>
+                        <option value="bug">Technical Issue/Bug</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="support-message">Message Details</label>
+                    <textarea id="support-message" rows="5" placeholder="Describe your issue in detail..." style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 8px; outline: none; resize: vertical;" required></textarea>
+                </div>
+                <button type="submit" class="btn-full">Send Support Request</button>
+            </form>
+
+            <div style="margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--border); text-align: center;">
+                <p style="font-size: 0.875rem; color: var(--text-muted);">
+                    Average response time: <strong>24 hours</strong>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <p id="copyright" class="copyright"></p>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+                <a href="support.html">Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+    <script>
+        document.getElementById('copyright').innerHTML = `&copy; ${new Date().getFullYear()} ScholarTrack. All rights reserved.`;
+    </script>
+</body>
+</html>

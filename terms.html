@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service | ScholarTrack</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body style="display: flex; flex-direction: column; min-height: 100vh;">
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.htm" class="logo">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                ScholarTrack
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.htm" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="login.html" class="nav-link">Login</a>
+                <a href="Register.html" class="btn-primary">Register</a>
+            </div>
+            <button class="menu-btn" id="menuBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <main class="container" style="padding: 4rem 1rem; flex: 1;">
+        <div style="max-width: 800px; margin: 0 auto; background: white; padding: 3rem; border-radius: 20px; border: 1px solid var(--border);">
+            <h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 2rem;">Terms of Service</h1>
+            
+            <section style="margin-bottom: 2rem;">
+                <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem;">1. Acceptance of Terms</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">By accessing or using ScholarTrack, you agree to be bound by these Terms of Service and all applicable laws and regulations.</p>
+            </section>
+
+            <section style="margin-bottom: 2rem;">
+                <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem;">2. User Conduct</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">You are responsible for your use of the service and for any content you provide. You agree not to use the service for any unlawful or prohibited purpose.</p>
+            </section>
+
+            <section style="margin-bottom: 2rem;">
+                <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem;">3. Termination</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">We reserve the right to terminate or suspend your access to our service at any time, without prior notice or liability, for any reason whatsoever.</p>
+            </section>
+
+            <section>
+                <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem;">4. Limitation of Liability</h2>
+                <p style="color: var(--text-muted);">ScholarTrack and its creators shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of the service.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <p id="copyright" class="copyright"></p>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+                <a href="support.html">Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+    <script>
+        document.getElementById('copyright').innerHTML = `&copy; ${new Date().getFullYear()} ScholarTrack. All rights reserved.`;
+    </script>
+</body>
+</html>

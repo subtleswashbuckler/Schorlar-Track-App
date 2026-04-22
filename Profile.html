@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | ScholarTrack</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.htm" class="logo">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                ScholarTrack
+            </a>
+            <div class="nav-links" id="navLinks">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span id="userName" style="font-weight: 600; font-size: 0.875rem;">Saviour Koki</span>
+                    <a href="profile.html" id="userInitials" style="width: 32px; height: 32px; border-radius: 50%; background: #fef3c7; color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.75rem; text-decoration: none; cursor: pointer;">JD</a>
+                </div>
+            </div>
+            <button class="menu-btn" id="menuBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <a href="dashboard.html" class="sidebar-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                Dashboard
+            </a>
+            <a href="tasks.html" class="sidebar-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                Tasks
+            </a>
+            <a href="announcements.html" class="sidebar-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                Announcements
+            </a>
+            <a href="profile.html" class="sidebar-link active">
+                <div id="sidebarProfileIcon" style="width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 50%; overflow: hidden;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                Profile
+            </a>
+            <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border);">
+                <a href="#" id="logoutBtn" class="sidebar-link" style="color: var(--danger);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Logout
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <div style="position: relative; display: inline-block;">
+                        <div id="profileAvatar" style="width: 120px; height: 120px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 3rem; font-weight: 700; border: 4px solid white; box-shadow: var(--shadow-lg); overflow: hidden; position: relative;">
+                            <span id="avatarInitials">SK</span>
+                            <img id="avatarImage" src="" alt="" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                        </div>
+                        <label for="imageUpload" style="position: absolute; bottom: 0; right: 0; background: white; border: 1px solid var(--border); padding: 0.5rem; border-radius: 50%; box-shadow: var(--shadow); color: var(--primary); cursor: pointer;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                            <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                        </label>
+                    </div>
+                    <h1 id="profileNameDisplay" style="font-size: 1.5rem; font-weight: 700; margin-top: 1.5rem;">Saviour Koki</h1>
+                    <p id="profileScholarIdDisplay" style="color: var(--text-muted);">Scholar ID: GEO-0301-001 • Geoscience Cohort</p>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 2rem;">
+                    <section class="card" style="border: 2px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); padding: 2rem; position: relative;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 2px solid var(--bg-main);">
+                            <h3 style="font-weight: 800; color: var(--primary); font-size: 1.25rem; letter-spacing: -0.025em;">Personal Information</h3>
+                            <button id="editPersonalBtn" style="color: var(--primary); font-size: 0.875rem; font-weight: 700; background: var(--bg-main); padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; border: 1px solid var(--border);">Edit Details</button>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem;">
+                            <div>
+                                <label style="display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Full Name</label>
+                                <p id="displayName" style="font-weight: 600; font-size: 1rem;">Saviour Nwibari Koki</p>
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Email Address</label>
+                                <p id="displayEmail" style="font-weight: 600; font-size: 1rem;">Saviourbarry46@gmail.com</p>
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Phone Number</label>
+                                <p id="displayPhone" style="font-weight: 600; font-size: 1rem;">+234 07014082360</p>
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Date of Birth</label>
+                                <p id="displayDob" style="font-weight: 600; font-size: 1rem;">DECEMBER 10, 2003</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card" style="border: 2px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); padding: 2rem; position: relative;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 2px solid var(--bg-main);">
+                            <h3 style="font-weight: 800; color: var(--primary); font-size: 1.25rem; letter-spacing: -0.025em;">Academic Details</h3>
+                            <button id="editAcademicBtn" style="color: var(--primary); font-size: 0.875rem; font-weight: 700; background: var(--bg-main); padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; border: 1px solid var(--border);">Update Academic</button>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem;">
+                            <div>
+                                <label style="display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">University</label>
+                                <p id="displayUniversity" style="font-weight: 600; font-size: 1rem;">NIGERIAN MINING AND GEOSCIENCE INSTITUTE</p>
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Major</label>
+                                <p id="displayMajor" style="font-weight: 600; font-size: 1rem;">Geologist</p>
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Current GPA</label>
+                                <p id="displayGpa" style="font-weight: 600; font-size: 1rem;">4.59 / 5.0</p>
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Expected Graduation</label>
+                                <p id="displayGraduation" style="font-weight: 600; font-size: 1rem;">June 2027</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Section to arrange your face and details well (Profile Management) -->
+    <div id="profileModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3 id="profileModalTitle" style="font-weight: 700; font-size: 1.25rem;">Edit Profile</h3>
+                <button id="closeProfileModal" class="modal-close">&times;</button>
+            </div>
+            <form id="profileForm" class="modal-body">
+                <div id="personalFields">
+                    <div class="form-group">
+                        <label for="editName">Full Name</label>
+                        <input type="text" id="editName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPhone">Phone Number</label>
+                        <input type="text" id="editPhone">
+                    </div>
+                    <div class="form-group">
+                        <label for="editDob">Date of Birth</label>
+                        <input type="date" id="editDob">
+                    </div>
+                </div>
+                <div id="academicFields" style="display: none;">
+                    <div class="form-group">
+                        <label for="editUniversity">University</label>
+                        <input type="text" id="editUniversity">
+                    </div>
+                    <div class="form-group">
+                        <label for="editMajor">Major</label>
+                        <input type="text" id="editMajor">
+                    </div>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <button type="submit" class="btn-full">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
